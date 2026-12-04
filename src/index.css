@@ -3,143 +3,203 @@
 @tailwind utilities;
 
 :root {
-  --midnight: #050810;
-  --rose-gold: #b76e79;
-  --royal-gold: #d4af37;
-  --deep-indigo: #1e1b4b;
-  --text-gold: #f59e0b;
+  --blush-bg: #fff3f8;
+  --pink-accent: #f43f8a;
+  --rose-gold: #e56b92;
+  --berry-text: #4a1533;
+  --plum-muted: #7c3a5e;
 }
 
 @layer base {
   body {
-    @apply bg-[#050810] text-gray-100 font-sans overflow-x-hidden;
-    background: radial-gradient(circle at top, #1e1b4b 0%, #050810 100%);
+    @apply bg-[#fff3f8] text-[#4a1533] font-sans overflow-x-hidden antialiased;
+    background: linear-gradient(135deg, #fff5f9 0%, #ffe3f0 45%, #fce7f3 75%, #fff0f7 100%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(244, 114, 182, 0.35);
+    box-shadow:
+      0 20px 45px rgba(236, 72, 153, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
-  .gold-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#d4af37] via-[#f59e0b] to-[#d4af37] font-serif;
-    background-size: 200% auto;
+  .gold-text,
+  .pink-text {
+    @apply bg-clip-text text-transparent font-serif;
+    background-image: linear-gradient(120deg, #db2777 0%, #f43f8a 30%, #fb7185 55%, #f59e0b 80%, #db2777 100%);
+    background-size: 220% auto;
   }
 
-  .gold-shine-text {
-    @apply gold-text;
-    animation: shine 3s linear infinite;
+  .gold-shine-text,
+  .pink-shine-text {
+    @apply pink-text;
+    animation: shine 4s linear infinite;
   }
 
-  .midnight-gradient {
-    background: linear-gradient(135deg, #050810 0%, #1e1b4b 100%);
+  .pink-pill-btn {
+    background: linear-gradient(135deg, #ff5c9d 0%, #ec4899 50%, #fb7185 100%);
+    box-shadow:
+      0 10px 30px rgba(236, 72, 153, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5);
   }
 
-  .rose-gradient {
-    background: linear-gradient(135deg, #b76e79 0%, #d4af37 100%);
+  .pink-pill-btn:hover {
+    box-shadow:
+      0 14px 36px rgba(236, 72, 153, 0.48),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7);
   }
 }
 
 @keyframes shine {
   to {
-    background-position: 200% center;
+    background-position: 220% center;
   }
 }
 
 .bg-animate {
-  background: radial-gradient(circle at 50% 50%, #0d0b21 0%, #050810 100%);
-  background-size: 200% 200%;
-  animation: bgMove 20s ease infinite;
+  background: linear-gradient(-45deg, #fff5f9, #ffe2ef, #ffd6ea, #fce7f6, #fff0f6);
+  background-size: 400% 400%;
+  animation: bgMove 16s ease infinite;
   position: relative;
   overflow: hidden;
 }
 
 .aurora-glow {
-  position: absolute;
-  width: 130%;
-  height: 100%;
-  top: -20%;
-  left: -15%;
-  background: radial-gradient(circle at center, rgba(183, 110, 121, 0.1) 0%, transparent 70%);
-  filter: blur(100px);
-  animation: aurora-drift 30s linear infinite;
+  position: fixed;
+  width: 75vw;
+  height: 75vw;
+  max-width: 900px;
+  max-height: 900px;
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle at center, rgba(255, 117, 174, 0.28) 0%, rgba(251, 182, 206, 0.12) 45%, transparent 72%);
+  filter: blur(70px);
+  animation: aurora-drift 22s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-glow-secondary {
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  max-width: 820px;
+  max-height: 820px;
+  bottom: -20%;
+  right: -10%;
+  background: radial-gradient(circle at center, rgba(232, 121, 249, 0.2) 0%, rgba(253, 164, 175, 0.16) 45%, transparent 72%);
+  filter: blur(80px);
+  animation: aurora-drift-reverse 26s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
 }
 
 @keyframes aurora-drift {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(5%, 5%) rotate(10deg); }
-  66% { transform: translate(-5%, 2%) rotate(-5deg); }
-  100% { transform: translate(0, 0) rotate(0deg); }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, 8%) scale(1.08); }
+  66% { transform: translate(-4%, 4%) scale(0.95); }
 }
 
-.bg-animate::after {
+@keyframes aurora-drift-reverse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-7%, -6%) scale(1.1); }
+}
+
+/* Soft dreamy polka-dot & pearl overlay */
+.bg-animate::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 40%, rgba(5, 8, 16, 0.6) 100%);
+  background-image: radial-gradient(rgba(244, 114, 182, 0.14) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
+  opacity: 0.6;
 }
 
-/* Ethereal Minimalist Glass */
+/* Pearl Iridescent Hero Glass */
 .premium-glass {
-  background: rgba(255, 255, 255, 0.015);
-  backdrop-filter: blur(40px);
-  border: 1px solid rgba(212, 175, 55, 0.08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 240, 247, 0.72) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 25px 60px rgba(236, 72, 153, 0.18),
+    0 0 0 1px rgba(244, 114, 182, 0.28),
+    inset 0 2px 12px rgba(255, 255, 255, 0.95);
 }
 
-.gold-border-fringe {
-  position: relative;
-}
-
-.gold-border-fringe::before {
-  content: '';
+/* Polaroid Washi Tape Accent */
+.washi-tape {
   position: absolute;
-  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.3), transparent);
-  width: 1px;
-  height: 120%;
-  top: -10%;
-  left: -40px;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 110px;
+  height: 26px;
+  background: linear-gradient(90deg, rgba(255, 182, 213, 0.75), rgba(255, 214, 232, 0.85), rgba(255, 182, 213, 0.75));
+  border-left: 2px dashed rgba(255, 255, 255, 0.8);
+  border-right: 2px dashed rgba(255, 255, 255, 0.8);
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.16);
+  z-index: 20;
+  border-radius: 3px;
 }
 
-/* Magical Timeline */
+/* Magical Pink Timeline */
 .timeline-line {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 2px;
+  left: 20px;
+  width: 3px;
   height: 100%;
-  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.4), transparent);
+  background: linear-gradient(to bottom, transparent, #f472b6, #ec4899, #fb7185, transparent);
+  border-radius: 9999px;
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .timeline-node {
   position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 20px;
-  background: #d4af37;
+  left: 20px;
+  transform: translate(-50%, 0);
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, #ff66a8, #ec4899);
+  border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 0 20px #d4af37, 0 0 40px #f59e0b;
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.65), 0 0 30px rgba(244, 114, 182, 0.45);
   z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .timeline-node {
+    left: 50%;
+    transform: translate(-50%, 0);
+  }
 }
 
 .timeline-node::after {
   content: '';
   position: absolute;
   inset: -8px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 2px solid rgba(244, 114, 182, 0.45);
   border-radius: 50%;
-  animation: pulse-ring 2s infinite;
+  animation: pulse-ring 2.2s infinite;
 }
 
 @keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.5); opacity: 0; }
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
 }
 
 @keyframes bgMove {
@@ -148,7 +208,7 @@
   100% { background-position: 0% 50%; }
 }
 
-/* Glint effect for cards */
+/* Pearl Glint effect for cards */
 .glint-card::after {
   content: "";
   position: absolute;
@@ -158,52 +218,40 @@
   height: 300%;
   background: linear-gradient(
     45deg,
-    transparent 45%,
-    rgba(255, 255, 255, 0.05) 48%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.05) 52%,
-    transparent 55%
+    transparent 44%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.22) 52%,
+    transparent 56%
   );
   transform: rotate(-45deg);
-  animation: glint 8s infinite;
+  animation: glint 7s infinite;
   pointer-events: none;
 }
 
 @keyframes glint {
   0% { transform: translateX(-100%) rotate(-45deg); }
-  20% { transform: translateX(100%) rotate(-45deg); }
+  22% { transform: translateX(100%) rotate(-45deg); }
   100% { transform: translateX(100%) rotate(-45deg); }
 }
 
-/* Custom Scrollbar for Dark Theme */
+/* Custom Scrollbar for Pink Theme */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-[#050810];
+  background: #ffe9f3;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-white/10 rounded-full hover:bg-white/20;
+  background: linear-gradient(180deg, #f9a8d4, #f472b6);
+  border-radius: 9999px;
+  border: 2px solid #ffe9f3;
 }
 
-/* Floating Animations */
-.floating-heart {
-  @apply fixed pointer-events-none z-0;
-  animation: float-up 8s ease-in infinite;
-}
-
-@keyframes float-up {
-  0% { transform: translateY(110vh) translateX(0) scale(0); opacity: 0; }
-  25% { opacity: 0.3; transform: translateX(20px) scale(0.5); }
-  50% { opacity: 0.5; transform: translateX(-20px) scale(1); }
-  75% { opacity: 0.2; transform: translateX(10px) scale(1.2); }
-  100% { transform: translateY(-100px) translateX(0) scale(1.5); opacity: 0; }
-}
-
-.glowing-star {
-  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f472b6, #ec4899);
 }
 
 .perspective-1000 {
@@ -214,42 +262,55 @@
   transform-style: preserve-3d;
 }
 
-.timeline-line {
-  background: linear-gradient(to bottom, transparent, #d4af37, transparent);
-}
-
-/* Envelope Specifics */
+/* Blush Pink Stationery Envelope */
 .envelope-layer {
   @apply absolute left-0 right-0 h-full;
   pointer-events: none;
 }
 
 .envelope-back {
-  @apply bg-[#0c1222] border border-royal-gold/20 shadow-inner rounded-b-2xl;
+  background: linear-gradient(160deg, #ffd6e7 0%, #ffb8d6 100%);
+  border: 2px solid rgba(244, 114, 182, 0.45);
+  box-shadow: inset 0 4px 20px rgba(236, 72, 153, 0.14);
+  @apply rounded-b-3xl rounded-t-lg;
 }
 
 .envelope-front {
-  @apply bg-[#151c2e] border-x border-b border-royal-gold/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)] rounded-b-2xl z-20;
+  background: linear-gradient(180deg, #ffeaf3 0%, #ffc7df 100%);
+  border-left: 2px solid rgba(244, 114, 182, 0.45);
+  border-right: 2px solid rgba(244, 114, 182, 0.45);
+  border-bottom: 2px solid rgba(244, 114, 182, 0.55);
+  box-shadow: 0 18px 40px rgba(236, 72, 153, 0.22);
+  @apply rounded-b-3xl z-20;
 }
 
 .envelope-flap {
-  @apply bg-[#1a233a] border border-royal-gold/30 z-30 shadow-xl;
+  background: linear-gradient(180deg, #ffcce2 0%, #ff9ec7 100%);
+  border-top: 2px solid rgba(244, 114, 182, 0.5);
+  @apply z-30 shadow-xl;
   clip-path: polygon(0 0, 50% 100%, 100% 0);
   transform-origin: top;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .envelope-seal {
-  @apply absolute left-1/2 -translate-x-1/2 bottom-4 w-12 h-12 bg-royal-gold rounded-full flex items-center justify-center shadow-lg z-40;
-  background: radial-gradient(circle at center, #d4af37, #b8860b);
+  @apply absolute left-1/2 -translate-x-1/2 bottom-4 w-14 h-14 rounded-full flex items-center justify-center shadow-lg z-40;
+  background: radial-gradient(circle at 30% 30%, #ff75b0, #e11d74);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 20px rgba(225, 29, 116, 0.45);
 }
 
 .envelope-flap.open {
-  transform: rotateX(160deg);
+  transform: rotateX(165deg);
   z-index: 0;
 }
 
 .letter-content {
-  @apply relative z-10 p-10 md:p-14 glass-card rounded-2xl shadow-inner;
+  background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%);
+  border: 2px solid rgba(244, 114, 182, 0.35);
+  box-shadow:
+    0 25px 60px rgba(236, 72, 153, 0.22),
+    inset 0 0 30px rgba(255, 214, 232, 0.35);
+  @apply relative z-10 p-8 md:p-14 rounded-3xl;
   transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
