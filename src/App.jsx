@@ -19,6 +19,7 @@ import {
   ChevronRight,
   ChevronDown,
   Heart,
+  Home,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -1167,7 +1168,7 @@ const App = () => {
           audio.load();
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     return () => {
       active = false;
@@ -1230,7 +1231,7 @@ const App = () => {
   }, []);
 
   const verifyPassword = () => {
-    if (password.trim().toLowerCase() === 'nandini') {
+    if (password.trim().toLowerCase() === 'badam') {
       setShowContent(true);
       setIsPlaying(true);
       setShowPassword(false);
@@ -1239,7 +1240,9 @@ const App = () => {
         audioRef.current.play().catch((e) => console.log('Audio play blocked', e));
       }
     } else {
-      setError("Oops! Incorrect passcode. Hint: It's your name 🤫");
+      setError(
+        "Oops! Incorrect passcode. Hint: Something I always tell you to eat when you don't remember 🤫"
+      );
       setPassword('');
       setShakeError(true);
       setTimeout(() => setShakeError(false), 500);
@@ -1277,6 +1280,26 @@ const App = () => {
     setLetterRevealed(false);
   };
 
+  const handleBackToHome = () => {
+    clearLetterTimers();
+    setSelectedMemoryIndex(null);
+    setCandlesBlown(false);
+    setEnvelopeOpen(false);
+    setLetterRevealed(false);
+    setShowContent(false);
+    setShowPassword(false);
+    setPassword('');
+    setError('');
+    setIsPlaying(false);
+    pausedTimeRef.current = 0;
+    lastPlaybackTimeRef.current = 0;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen relative overflow-x-hidden bg-animate selection:bg-pink-300 selection:text-berry-900">
       {/* Audio Setup */}
@@ -1303,42 +1326,59 @@ const App = () => {
       {/* Floating Top Controls once unlocked */}
       <AnimatePresence>
         {showContent && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex items-center gap-2.5"
-          >
+          <>
             <motion.button
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
               whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.94 }}
-              onClick={() => launchPinkConfetti('medium')}
-              className="glass-card px-3.5 py-2.5 rounded-full flex items-center gap-2 text-pink-600 font-semibold text-xs md:text-sm hover:bg-white/90 transition-colors"
-              title="Launch Pink Confetti"
+              onClick={handleBackToHome}
+              className="fixed top-4 left-4 md:top-6 md:left-6 z-50 glass-card px-3.5 py-2.5 rounded-full flex items-center gap-2 text-pink-600 font-semibold text-xs md:text-sm hover:bg-white/90 transition-colors"
+              aria-label="Back to Home"
+              title="Back to Home"
             >
-              <PartyPopper size={16} className="text-pink-500" />
-              <span className="hidden sm:inline">Birthday Sparkle</span>
+              <Home size={16} className="text-pink-500" />
+              <span className="hidden sm:inline">Back to Home</span>
             </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.07 }}
-              whileTap={{ scale: 0.94 }}
-              onClick={toggleAudio}
-              className="glass-card px-3.5 py-2.5 rounded-full flex items-center gap-2 text-pink-600 font-semibold text-xs md:text-sm hover:bg-white/90 transition-colors"
-              aria-label={isPlaying ? 'Pause music' : 'Play music'}
+
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex items-center gap-2.5"
             >
-              {isPlaying ? (
-                <>
-                  <Volume2 size={16} className="text-pink-500 animate-pulse" />
-                  <span className="hidden sm:inline">Music On</span>
-                </>
-              ) : (
-                <>
-                  <VolumeX size={16} className="text-pink-400" />
-                  <span className="hidden sm:inline">Music Paused</span>
-                </>
-              )}
-            </motion.button>
-          </motion.div>
+              <motion.button
+                whileHover={{ scale: 1.07 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={() => launchPinkConfetti('medium')}
+                className="glass-card px-3.5 py-2.5 rounded-full flex items-center gap-2 text-pink-600 font-semibold text-xs md:text-sm hover:bg-white/90 transition-colors"
+                title="Launch Pink Confetti"
+              >
+                <PartyPopper size={16} className="text-pink-500" />
+                <span className="hidden sm:inline">Birthday Sparkle</span>
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.07 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={toggleAudio}
+                className="glass-card px-3.5 py-2.5 rounded-full flex items-center gap-2 text-pink-600 font-semibold text-xs md:text-sm hover:bg-white/90 transition-colors"
+                aria-label={isPlaying ? 'Pause music' : 'Play music'}
+              >
+                {isPlaying ? (
+                  <>
+                    <Volume2 size={16} className="text-pink-500 animate-pulse" />
+                    <span className="hidden sm:inline">Music On</span>
+                  </>
+                ) : (
+                  <>
+                    <VolumeX size={16} className="text-pink-400" />
+                    <span className="hidden sm:inline">Music Paused</span>
+                  </>
+                )}
+              </motion.button>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
@@ -1454,9 +1494,12 @@ const App = () => {
                     <Music size={14} />
                     <span>Friend Check</span>
                   </div>
-                  <h3 className="pink-text text-xl font-bold mb-6 font-serif tracking-wide">
+                  <h3 className="pink-text text-xl font-bold mb-2 font-serif tracking-wide">
                     Enter Secret Passcode 🎀
                   </h3>
+                  <p className="text-xs text-[#7c3a5e] italic mb-5 leading-relaxed">
+                    Hint: Something I always tell you to eat when you don&apos;t remember 🤫
+                  </p>
                   <input
                     type="password"
                     value={password}
